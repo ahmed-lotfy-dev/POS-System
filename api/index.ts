@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { getExpressApp } from '../server/src/serverless'
+import { getExpressApp } from '../server/dist/src/serverless.js'
 
 export default async function handler(
   req: VercelRequest,
