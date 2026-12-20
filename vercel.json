@@ -1,13 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm --prefix server run build && npm --prefix client run build",
+  "installCommand": "npm --prefix server ci && npm --prefix client install",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/auth/:path*", "destination": "/api/:path*" },
+    { "source": "/category/:path*", "destination": "/api/:path*" },
+    { "source": "/product/:path*", "destination": "/api/:path*" },
+    { "source": "/order/:path*", "destination": "/api/:path*" },
+    { "source": "/unit/:path*", "destination": "/api/:path*" },
+    { "source": "/upload", "destination": "/api/upload" },
+    { "source": "/upload/:path*", "destination": "/api/:path*" },
+    { "source": "/users/:path*", "destination": "/api/:path*" },
+    { "source": "/dashboard/:path*", "destination": "/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]
