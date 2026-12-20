@@ -4,10 +4,10 @@
   "installCommand": "DATABASE_URL='postgresql://dummy:dummy@localhost:5432/dummy' npm --prefix server ci && npm --prefix client install",
   "outputDirectory": "client/dist",
   "functions": {
-    "api/[...slug].ts": { "memory": 1024, "maxDuration": 30 }
+    "api/index.ts": { "memory": 1024, "maxDuration": 30 }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/api/:path*", "destination": "/api/index?path=:path*" },
     { "source": "/auth/:path*", "destination": "/api/:path*" },
     { "source": "/category/:path*", "destination": "/api/:path*" },
     { "source": "/product/:path*", "destination": "/api/:path*" },
