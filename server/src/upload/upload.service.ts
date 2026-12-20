@@ -6,14 +6,14 @@ import {
 } from '@aws-sdk/client-s3';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { v4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 
 @Injectable()
 export class UploadService {
   constructor(private config: ConfigService) {}
 
   async uploadImage(s3: S3Client, image: Express.Multer.File) {
-    const id = v4();
+    const id = globalThis.crypto.randomUUID();
     if (!image) throw new Error('No Image Provided');
     try {
       await s3.send(
