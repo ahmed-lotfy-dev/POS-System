@@ -17,6 +17,7 @@ import { HeroUIProvider } from "@heroui/react";
 import { ThemeProvider } from "@/components/ThemeToggle/theme-provider.js";
 import { ToastProvider } from "@heroui/react";
 import { ErrorBoundary } from "@/components/ErrorBoundary/ErrorBoundary";
+import { DesktopOnlyNotice } from "./components/DeviceSupport/DesktopOnlyNotice.js";
 
 import {
   createRoutesFromElements,
@@ -186,6 +187,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
       <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
         <Provider store={store}>
           <RouterProvider router={router} />
+          <DesktopOnlyNotice />
         </Provider>
       </ThemeProvider>
       <ToastProvider />
